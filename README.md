@@ -1,5 +1,9 @@
 # trackingFin API
 
+
+[![Tests](https://github.com/LeonardoTanaka/trackingFin/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/LeonardoTanaka/trackingFin/actions/workflows/tests.yml)
+
+
 **REST API for personal finance management, built with Python and FastAPI.**
 
 The trackingFin API provides endpoints for managing financial transactions, tracking income and expenses, filtering records, and generating financial summaries.
