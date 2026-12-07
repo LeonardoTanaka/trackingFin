@@ -723,6 +723,46 @@ def test_category_summary_without_transactions(client):
 
     assert data == []
 
+def test_read_root(client):
+    response = client.get("/")
 
+    assert response.status_code == 200
+    assert response.json() == {
+        "message": "Bem-vindo à trackingFin API!"
+    }
 
+def test_transaction_summary(client):
+    transactions = [
+        {
+            "description": "Salário",
+            "amount": 3000,
+            "transaction_type": "entrada",
+            "category": "Trabalho",
+            "date": "2026-08-31"
+        },
+        {
+            "description": "Aluguel",
+            "amount": 1200,
+            "transaction_type": "saida",
+            "category": "Moradia",
+            "date": "2026-08-31"
+        }
+    ]
 
+    for transaction in transactions:
+        response = client.post(
+            "/transactions/",
+            json=transaction
+        )
+
+        assert response.status_code == 201
+
+    response = client.get("/transactions/summary")
+
+    assert response.status_code == 200
+
+    data = response.json()
+
+    assert data["total_entradas"] == "3000.00"
+    assert data["total_saidas"] == "1200.00"
+    assert data["saldo"] == "1800.00"
